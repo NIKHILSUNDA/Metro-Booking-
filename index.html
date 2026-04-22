@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MetroIndia — Smart Metro Travel</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">M</div>
+    <div class="loader-text">METRO<span>INDIA</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <div class="nav-icon">M</div>
+    <span>Metro<b>India</b></span>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('routes')">Routes</a>
+    <a href="#" onclick="showPage('booking')">Book Ticket</a>
+    <a href="#" onclick="showPage('mybookings')">My Bookings</a>
+  </div>
+  <div class="nav-actions">
+    <div class="city-badge" id="selectedCityBadge">📍 Select City</div>
+    <button class="btn-primary" onclick="showPage('booking')">Book Now</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🇮🇳 India's #1 Metro Booking Platform</div>
+      <h1 class="hero-title">RIDE SMART<br><span>METRO INDIA</span></h1>
+      <p class="hero-sub">Book metro tickets across 20+ cities. Real-time routes, instant confirmation, hassle-free travel.</p>
+      <div class="search-card">
+        <div class="search-row">
+          <div class="search-field">
+            <label><i class="fas fa-city"></i> Select City</label>
+            <select id="heroCity" onchange="setCity(this.value)">
+              <option value="">— Choose Your City —</option>
+              <option value="delhi">🏛️ Delhi (DMRC)</option>
+              <option value="mumbai">🌆 Mumbai (MMS)</option>
+              <option value="bangalore">🌳 Bangalore (BMRCL)</option>
+              <option value="hyderabad">💎 Hyderabad (HMRL)</option>
+              <option value="chennai">🌊 Chennai (CMRL)</option>
+              <option value="kolkata">🎭 Kolkata (KMC)</option>
+              <option value="ahmedabad">🏺 Ahmedabad (MEGA)</option>
+              <option value="pune">🎓 Pune (PMRDA)</option>
+              <option value="kochi">🌴 Kochi (KMRL)</option>
+              <option value="lucknow">🌹 Lucknow (LMRC)</option>
+              <option value="jaipur">🏰 Jaipur (JMRC)</option>
+              <option value="nagpur">🍊 Nagpur (NMRCL)</option>
+              <option value="noida">🏙️ Noida (NMRC)</option>
+              <option value="gurugram">💼 Gurugram (HMRTC)</option>
+              <option value="surat">💍 Surat (SMCG)</option>
+              <option value="bhopal">🌿 Bhopal (MPMRCL)</option>
+              <option value="indore">🌆 Indore (IMRCL)</option>
+              <option value="patna">🔱 Patna (PMRC)</option>
+              <option value="agra">🕌 Agra (Agra Metro)</option>
+              <option value="varanasi">🪔 Varanasi (Metro)</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-row two-col">
+          <div class="search-field">
+            <label><i class="fas fa-circle" style="color:#4ade80"></i> From Station</label>
+            <select id="heroFrom"><option value="">Select Origin</option></select>
+          </div>
+          <div class="swap-btn" onclick="swapStations()"><i class="fas fa-exchange-alt"></i></div>
+          <div class="search-field">
+            <label><i class="fas fa-map-marker-alt" style="color:#f87171"></i> To Station</label>
+            <select id="heroTo"><option value="">Select Destination</option></select>
+          </div>
+        </div>
+        <div class="search-row">
+          <div class="search-field">
+            <label><i class="fas fa-calendar"></i> Date of Travel</label>
+            <input type="date" id="heroDate" />
+          </div>
+          <div class="search-field">
+            <label><i class="fas fa-users"></i> Passengers</label>
+            <select id="heroPass">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+            </select>
+          </div>
+        </div>
+        <button class="search-btn" onclick="findRoutes()">
+          <i class="fas fa-search"></i> Find Metro Routes
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="metro-scene">
+        <!-- SKY + CITY SKYLINE -->
+        <div class="scene-sky">
+          <div class="sky-sun"></div>
+          <div class="sky-cloud cloud1"></div>
+          <div class="sky-cloud cloud2"></div>
+          <div class="sky-cloud cloud3"></div>
+        </div>
+
+        <!-- CITY BUILDINGS BG -->
+        <div class="scene-buildings">
+          <div class="bld b1"></div><div class="bld b2"></div><div class="bld b3"></div>
+          <div class="bld b4"></div><div class="bld b5"></div><div class="bld b6"></div>
+          <div class="bld b7"></div><div class="bld b8"></div>
+          <!-- windows -->
+          <div class="bld-win bw1"></div><div class="bld-win bw2"></div>
+          <div class="bld-win bw3"></div><div class="bld-win bw4"></div>
+        </div>
+
+        <!-- ELEVATED TRACK (VIADUCT) -->
+        <div class="scene-track">
+          <div class="track-rail rail-top"></div>
+          <div class="track-rail rail-bot"></div>
+          <div class="track-pillar p1"></div>
+          <div class="track-pillar p2"></div>
+          <div class="track-pillar p3"></div>
+          <div class="track-pillar p4"></div>
+          <div class="track-pillar p5"></div>
+          <!-- METRO TRAIN -->
+          <div class="metro-train train1" id="heroTrain1">
+            <div class="train-body">
+              <div class="train-window tw1"></div>
+              <div class="train-window tw2"></div>
+              <div class="train-window tw3"></div>
+              <div class="train-window tw4"></div>
+              <div class="train-nose"></div>
+              <div class="train-light"></div>
+              <div class="train-stripe"></div>
+              <div class="train-logo">🚇</div>
+              <div class="train-door td1"></div>
+              <div class="train-door td2"></div>
+            </div>
+            <div class="train-wheels">
+              <div class="wheel w1"></div>
+              <div class="wheel w2"></div>
+              <div class="wheel w3"></div>
+              <div class="wheel w4"></div>
+            </div>
+          </div>
+          <!-- SECOND TRAIN (opposite direction, lower layer) -->
+          <div class="metro-train train2" id="heroTrain2">
+            <div class="train-body tb2">
+              <div class="train-window tw1"></div>
+              <div class="train-window tw2"></div>
+              <div class="train-window tw3"></div>
+              <div class="train-nose tn-left"></div>
+              <div class="train-light tl-left"></div>
+              <div class="train-stripe"></div>
+            </div>
+            <div class="train-wheels">
+              <div class="wheel w1"></div>
+              <div class="wheel w2"></div>
+              <div class="wheel w3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATION PLATFORM -->
+        <div class="scene-station">
+          <div class="station-roof"></div>
+          <div class="station-body">
+            <div class="station-sign">🚉 RAJIV CHOWK</div>
+            <div class="station-pillar sp1"></div>
+            <div class="station-pillar sp2"></div>
+          </div>
+          <div class="station-platform"></div>
+          <!-- Passengers -->
+          <div class="passenger pax1">🧍</div>
+          <div class="passenger pax2">🧍‍♀️</div>
+          <div class="passenger pax3">🧍</div>
+        </div>
+
+        <!-- GROUND / ROAD -->
+        <div class="scene-ground">
+          <div class="ground-road"></div>
+          <div class="road-marking rm1"></div>
+          <div class="road-marking rm2"></div>
+          <div class="road-marking rm3"></div>
+          <!-- Bus -->
+          <div class="city-bus bus1">
+            <div class="bus-body">DTC</div>
+            <div class="bus-wheel bw1"></div>
+            <div class="bus-wheel bw2"></div>
+          </div>
+          <div class="city-car car1">🚗</div>
+          <div class="city-car car2">🚕</div>
+        </div>
+
+        <!-- OVERLAY LABEL -->
+        <div class="scene-overlay">
+          <div class="scene-city-tag">
+            <span class="sct-dot"></span>DELHI METRO
+          </div>
+          <div class="scene-live">● LIVE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITY CARDS -->
+  <section class="cities-section">
+    <div class="section-header">
+      <h2>Choose Your City</h2>
+      <p>Metro networks across India</p>
+    </div>
+    <div class="cities-grid" id="citiesGrid"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Instant Booking</h3>
+        <p>Book tickets in under 30 seconds with our streamlined checkout</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🗺️</div>
+        <h3>Smart Route Finder</h3>
+        <p>AI-powered route optimization with interchange suggestions</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">💳</div>
+        <h3>Multiple Payments</h3>
+        <p>UPI, Cards, Net Banking, Wallets — pay how you like</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📱</div>
+        <h3>Digital QR Tickets</h3>
+        <p>Get QR-coded e-tickets instantly on your device</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stat-item"><div class="stat-num" data-target="20">0</div><div class="stat-label">Cities</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="800">0</div><div class="stat-label">Stations</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="1200">0</div><div class="stat-label">Route KM</div></div>
+    <div class="stat-item"><div class="stat-num" data-target="5">0</div><div class="stat-label">Mn+ Bookings</div></div>
+  </section>
+</div>
+
+<!-- ROUTES PAGE -->
+<div id="page-routes" class="page">
+  <div class="page-header">
+    <h1>Metro Route Explorer</h1>
+    <p>Explore metro lines and stations across India</p>
+  </div>
+  <div class="routes-container">
+    <div class="routes-sidebar">
+      <div class="sidebar-title">Select City</div>
+      <div class="city-list" id="routesCityList"></div>
+    </div>
+    <div class="routes-main">
+      <div class="lines-panel" id="linesPanel">
+        <div class="empty-state">
+          <div class="empty-icon">🗺️</div>
+          <p>Select a city to see metro lines</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING PAGE -->
+<div id="page-booking" class="page">
+  <div class="booking-wrapper">
+    <!-- Step Indicator -->
+    <div class="steps-bar">
+      <div class="step active" id="step1"><span>1</span> Route</div>
+      <div class="step-line"></div>
+      <div class="step" id="step2"><span>2</span> Details</div>
+      <div class="step-line"></div>
+      <div class="step" id="step3"><span>3</span> Payment</div>
+      <div class="step-line"></div>
+      <div class="step" id="step4"><span>4</span> Confirm</div>
+    </div>
+
+    <!-- Step 1: Route Selection -->
+    <div id="bookStep1" class="book-step active">
+      <h2 class="step-title">Find Your Route</h2>
+      <div class="book-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>City</label>
+            <select id="bookCity" onchange="loadBookingStations()">
+              <option value="">Select City</option>
+              <option value="delhi">Delhi (DMRC)</option>
+              <option value="mumbai">Mumbai (MMS)</option>
+              <option value="bangalore">Bangalore (BMRCL)</option>
+              <option value="hyderabad">Hyderabad (HMRL)</option>
+              <option value="chennai">Chennai (CMRL)</option>
+              <option value="kolkata">Kolkata (KMC)</option>
+              <option value="ahmedabad">Ahmedabad (MEGA)</option>
+              <option value="pune">Pune (PMRDA)</option>
+              <option value="kochi">Kochi (KMRL)</option>
+              <option value="lucknow">Lucknow (LMRC)</option>
+              <option value="jaipur">Jaipur (JMRC)</option>
+              <option value="nagpur">Nagpur (NMRCL)</option>
+              <option value="noida">Noida (NMRC)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Travel Date</label>
+            <input type="date" id="bookDate"/>
+          </div>
+        </div>
+        <div class="form-row station-row">
+          <div class="form-group">
+            <label><i class="fas fa-circle" style="color:#4ade80;font-size:10px"></i> From Station</label>
+            <select id="bookFrom" onchange="calculateFare()">
+              <option value="">Select Origin</option>
+            </select>
+          </div>
+          <button class="swap-stations-btn" onclick="swapBookStations()">⇄</button>
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt" style="color:#f87171;font-size:10px"></i> To Station</label>
+            <select id="bookTo" onchange="calculateFare()">
+              <option value="">Select Destination</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Class</label>
+            <div class="class-selector">
+              <div class="class-opt active" onclick="selectClass(this,'standard')">
+                <div class="class-name">Standard</div>
+                <div class="class-desc">General coaches</div>
+              </div>
+              <div class="class-opt" onclick="selectClass(this,'ac')">
+                <div class="class-name">AC Premium</div>
+                <div class="class-desc">Air conditioned</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Passengers</label>
+            <div class="passenger-counter">
+              <button onclick="changePass(-1)">−</button>
+              <span id="passCount">1</span>
+              <button onclick="changePass(1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fare-preview" id="farePreview" style="display:none">
+          <div class="fare-row">
+            <span>Route</span>
+            <span id="fareRoute">—</span>
+          </div>
+          <div class="fare-row">
+            <span>Distance</span>
+            <span id="fareDist">—</span>
+          </div>
+          <div class="fare-row">
+            <span>Estimated Time</span>
+            <span id="fareTime">—</span>
+          </div>
+          <div class="fare-row">
+            <span>Interchanges</span>
+            <span id="fareInterchange">—</span>
+          </div>
+          <div class="fare-row total">
+            <span>Total Fare</span>
+            <span id="fareTotal">₹ —</span>
+          </div>
+        </div>
+
+        <div class="route-viz" id="routeViz" style="display:none"></div>
+
+        <button class="btn-next" onclick="goToStep(2)">Continue to Passenger Details →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Passenger Details -->
+    <div id="bookStep2" class="book-step">
+      <h2 class="step-title">Passenger Details</h2>
+      <div id="passengerForms"></div>
+      <div class="promo-row">
+        <input type="text" id="promoCode" placeholder="Enter promo code" />
+        <button onclick="applyPromo()">Apply</button>
+      </div>
+      <div id="promoMsg" class="promo-msg"></div>
+      <div class="summary-mini" id="summaryMini"></div>
+      <div class="btn-row">
+        <button class="btn-back" onclick="goToStep(1)">← Back</button>
+        <button class="btn-next" onclick="goToStep(3)">Proceed to Payment →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div id="bookStep3" class="book-step">
+      <h2 class="step-title">Choose Payment</h2>
+      <div class="payment-grid">
+        <div class="pay-card active" onclick="selectPayment(this,'upi')">
+          <div class="pay-icon">📱</div>
+          <div class="pay-name">UPI</div>
+          <div class="pay-desc">GPay, PhonePe, Paytm</div>
+        </div>
+        <div class="pay-card" onclick="selectPayment(this,'card')">
+          <div class="pay-icon">💳</div>
+          <div class="pay-name">Debit/Credit Card</div>
+          <div class="pay-desc">Visa, Mastercard, RuPay</div>
+        </div>
+        <div class="pay-card" onclick="selectPayment(this,'netbanking')">
+          <div class="pay-icon">🏦</div>
+          <div class="pay-name">Net Banking</div>
+          <div class="pay-desc">All major banks</div>
+        </div>
+        <div class="pay-card" onclick="selectPayment(this,'wallet')">
+          <div class="pay-icon">👛</div>
+          <div class="pay-name">Wallets</div>
+          <div class="pay-desc">Paytm, Amazon Pay</div>
+        </div>
+        <div class="pay-card" onclick="selectPayment(this,'metro')">
+          <div class="pay-icon">🎫</div>
+          <div class="pay-name">Metro Card</div>
+          <div class="pay-desc">Link your smart card</div>
+        </div>
+        <div class="pay-card" onclick="selectPayment(this,'emi')">
+          <div class="pay-icon">📅</div>
+          <div class="pay-name">EMI</div>
+          <div class="pay-desc">0% on select cards</div>
+        </div>
+      </div>
+
+      <div id="paymentForm" class="payment-form-area"></div>
+
+      <div class="order-summary" id="orderSummary"></div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="goToStep(2)">← Back</button>
+        <button class="btn-pay" onclick="processPayment()">
+          <i class="fas fa-lock"></i> Pay Securely
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 4: Confirmation -->
+    <div id="bookStep4" class="book-step">
+      <div class="confirm-card">
+        <div class="confirm-icon">✅</div>
+        <h2>Booking Confirmed!</h2>
+        <p class="confirm-sub">Your metro ticket is ready. Have a safe journey!</p>
+        <div class="ticket-card" id="ticketCard"></div>
+        <div class="qr-section">
+          <div class="qr-placeholder" id="qrCode"></div>
+          <p>Scan at metro gate</p>
+        </div>
+        <div class="confirm-actions">
+          <button onclick="downloadTicket()"><i class="fas fa-download"></i> Download Ticket</button>
+          <button onclick="shareTicket()"><i class="fas fa-share"></i> Share</button>
+          <button onclick="showPage('home')" class="btn-primary">Book Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MY BOOKINGS PAGE -->
+<div id="page-mybookings" class="page">
+  <div class="page-header">
+    <h1>My Bookings</h1>
+    <p>All your metro journeys in one place</p>
+  </div>
+  <div class="bookings-container">
+    <div class="bookings-tabs">
+      <button class="tab-btn active" onclick="filterBookings('all',this)">All</button>
+      <button class="tab-btn" onclick="filterBookings('upcoming',this)">Upcoming</button>
+      <button class="tab-btn" onclick="filterBookings('completed',this)">Completed</button>
+      <button class="tab-btn" onclick="filterBookings('cancelled',this)">Cancelled</button>
+    </div>
+    <div id="bookingsList"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- PAYMENT PROCESSING OVERLAY -->
+<div id="payOverlay" class="pay-overlay" style="display:none">
+  <div class="pay-modal">
+    <div class="pay-spinner"></div>
+    <h3>Processing Payment...</h3>
+    <p>Please do not close this window</p>
+    <div class="pay-progress"><div class="pay-prog-fill"></div></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
